@@ -2,9 +2,9 @@
 """Generate and score a post locally, or smoke-test the real deployed Lambda.
 
 Usage:
-  python test_post.py             # single post, local only
-  python test_post.py --n 5       # 5 posts, local only
-  python test_post.py --smoke     # invoke real Lambda on AWS (no LinkedIn publish)
+  python tests/test_post.py             # single post, local only
+  python tests/test_post.py --n 5       # 5 posts, local only
+  python tests/test_post.py --smoke     # invoke real Lambda on AWS (no LinkedIn publish)
 """
 import argparse
 import json
@@ -14,10 +14,12 @@ import sys
 from pathlib import Path
 
 from dotenv import load_dotenv
-load_dotenv(Path(__file__).parent / ".env")
 
-sys.path.insert(0, str(Path(__file__).parent / "lambda"))
-sys.path.insert(0, str(Path(__file__).parent / "prompt_lab"))
+REPO_ROOT = Path(__file__).parent.parent
+load_dotenv(REPO_ROOT / ".env")
+
+sys.path.insert(0, str(REPO_ROOT / "lambda"))
+sys.path.insert(0, str(REPO_ROOT / "prompt_lab"))
 
 from openai_client import generate_post
 from prompt import pick_topic

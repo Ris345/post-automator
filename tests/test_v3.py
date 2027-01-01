@@ -2,8 +2,8 @@
 """Local test runner for the v3 ADK pipeline.
 
 Usage:
-  python test_v3.py              # dry run (default) — scores all 5, no LinkedIn post
-  python test_v3.py --publish    # real run — posts to LinkedIn if score >= 65
+  python tests/test_v3.py              # dry run (default) — scores all 5, no LinkedIn post
+  python tests/test_v3.py --publish    # real run — posts to LinkedIn if score >= 65
 """
 import argparse
 import json
@@ -11,7 +11,11 @@ import sys
 from pathlib import Path
 
 from dotenv import load_dotenv
-load_dotenv(Path(__file__).parent / ".env")
+
+REPO_ROOT = Path(__file__).parent.parent
+load_dotenv(REPO_ROOT / ".env")
+
+sys.path.insert(0, str(REPO_ROOT))
 
 from v3.pipeline import run
 

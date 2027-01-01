@@ -131,6 +131,18 @@ python prompt_lab/optimize.py --base v1 --max-iters 5 --target 88
 
 **Known issue with generate.py:** the auto-generator sometimes drops good/bad examples from USER_PROMPT. Always check the diff output — if examples are missing, patch the file manually before running eval.
 
+## Tests (`tests/`)
+
+Run from the repo root. These call real APIs, so they need `.env`.
+
+```bash
+pytest                                # generates one post via OpenAI
+python tests/test_post.py --n 5       # generate and rule-check posts locally
+python tests/test_post.py --smoke     # invoke the deployed Lambda (dry run)
+python tests/test_v3.py               # v3 ADK pipeline, dry run
+python tests/test_v3.py --publish     # LIVE: posts to LinkedIn if score >= 65
+```
+
 ## Terraform Inputs
 
 | Variable | Default |
