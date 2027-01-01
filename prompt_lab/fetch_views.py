@@ -154,7 +154,7 @@ def main():
     args = parser.parse_args()
 
     if not POST_LOG.exists():
-        print("No post_log.json found. Publish a post first: python test_v3.py --publish")
+        print("No post_log.json found. Publish a post first: python tests/test_v3.py --publish")
         sys.exit(0)
 
     posts = json.loads(POST_LOG.read_text()).get("posts", [])
